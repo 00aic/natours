@@ -1,0 +1,48 @@
+@mixin clearfix {
+    &::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+}
+
+@mixin absCenter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+// MEDIA QUERY MANAGER
+/*
+0 - 600 px: Phone
+600 - 900 px: Tablet portrait  竖向平板
+900 - 1200 px: Tablet landscape  横向平板
+[1200 - 1800] is where our normal styles apply
+1800px + : Big desktop
+
+$breakpoint arguement choices;
+- phone
+- tab-port
+- tab-land
+- big-desktop
+
+ORDER: base + typography > general layout + grid > page layout > components
+
+1em = 16px
+媒体查询里em和rem一样的效果，会随着用户设置的浏览器字体大小变化而变化
+*/
+// @mixin respond($breakpoint) {
+//     @if $breakpoint == phone {
+//         @media (max-width: 37.5rem) { @content }; // 600px
+//     }
+//     @if $breakpoint == tab-port {
+//         @media (max-width: 56.25rem) { @content }; // 900px
+//     }
+//     @if $breakpoint == tab-land {
+//         @media (max-width: 75rem) { @content }; // 1200px
+//     }
+//     @if $breakpoint == big-desktop {
+//         @media (min-width: 112.5rem) { @content }; // 1800px
+//     }
+// }
