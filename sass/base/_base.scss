@@ -1,3 +1,4 @@
+@use '../abstracts/variables' as v;
 @use '../abstracts/mixins' as m;
 
 *,
@@ -12,19 +13,29 @@ html {
     // This defines what 1rem is
     font-size: 62.5%; // 1rem = 10px , 10px/16px = 62.5% 浏览器默认字体大小是16px, 16px*0.625=10px
 
-    // @include m.respond(tab-land) {  // width <= 1200
-    //     font-size: 56.25%; // 1rem = 9px, 9/16 = 56.25%
-    // }
-    // @include m.respond(tab-port) { // width <= 900
-    //     font-size: 50%; // 1rem = 8px, 8/16 = 50%
-    // }
-    // @include m.respond(big-desktop) {
-    //     font-size: 75%; // 1rem = 12px, 12/16 = 75%
-    // }
+    @include m.respond(tab-land) {  // width <= 1200
+        font-size: 56.25%; // 1rem = 9px, 9/16 = 56.25%
+    }
+    @include m.respond(tab-port) { // width <= 900
+        font-size: 50%; // 1rem = 8px, 8/16 = 50%
+    }
+    @include m.respond(big-desktop) {
+        font-size: 75%; // 1rem = 12px, 12/16 = 75%
+    }
 
 }
 
 body {
     box-sizing: border-box;
     padding: 3rem;
+
+    @include m.respond(tab-port) {
+        padding: 0;
+    }
+}
+
+// 修改选中文本的样式
+::selection {
+    background-color: v.$color-primary;
+    color: v.$color-white
 }
